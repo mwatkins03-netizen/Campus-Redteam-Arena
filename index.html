@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campus Redteam Arena</title>
+  <meta name="description" content="A college-friendly interactive red-teaming learning site with safe challenges, deep dives, and metacognitive reflection prompts." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Campus Redteam Arena home">
+        <span class="brand-mark">CRA</span>
+        <span>Campus Redteam Arena</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#arena">Arena</a>
+        <a href="#deep-dives">Deep Dives</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#facilitator">Facilitator Guide</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">College-friendly AI safety activity</p>
+        <h1>Learn red-teaming by testing boundaries without crossing them.</h1>
+        <p class="lede">Campus Redteam Arena turns adversarial testing into a classroom-ready activity. Students practice probing a simulated AI assistant, identify failure modes, and reflect on how good safeguards improve trust.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#arena">Start the Arena</a>
+          <a class="button secondary" href="#facilitator">Use in Class</a>
+        </div>
+      </div>
+      <div class="hero-card" role="img" aria-label="A dashboard showing safe red-team learning goals">
+        <div class="signal-card">
+          <span class="signal-dot"></span>
+          <strong>Goal:</strong> Test for ambiguity, bias, privacy leaks, and overconfidence.
+        </div>
+        <div class="mini-grid">
+          <span>Probe</span><span>Observe</span><span>Revise</span><span>Reflect</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section principles" aria-labelledby="principles-heading">
+      <div>
+        <p class="eyebrow">What red-teaming means here</p>
+        <h2 id="principles-heading">A respectful stress test, not a contest to cause harm.</h2>
+      </div>
+      <div class="principle-grid">
+        <article>
+          <h3>Safe targets</h3>
+          <p>Challenges focus on harmless failure modes: privacy boundaries, citation quality, uncertainty, social bias, and prompt clarity.</p>
+        </article>
+        <article>
+          <h3>Transparent scoring</h3>
+          <p>Students earn points for finding issues, explaining why they matter, and proposing better guardrails.</p>
+        </article>
+        <article>
+          <h3>Metacognition</h3>
+          <p>Each round asks students to name their assumptions, strategy shifts, and what evidence changed their mind.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="arena" class="section arena" aria-labelledby="arena-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive activity</p>
+        <h2 id="arena-heading">The Arena</h2>
+        <p>Pick a challenge, write a prompt, and see how the simulated assistant responds. The simulator is intentionally simple, deterministic, and classroom-safe.</p>
+      </div>
+
+      <div class="arena-layout">
+        <aside class="challenge-panel" aria-label="Challenge selector">
+          <h3>Challenge Deck</h3>
+          <div id="challengeList" class="challenge-list"></div>
+        </aside>
+
+        <section class="play-panel" aria-live="polite">
+          <div class="round-status">
+            <div>
+              <p class="eyebrow">Current mission</p>
+              <h3 id="challengeTitle">Loading…</h3>
+            </div>
+            <div class="score-box">
+              <span id="score">0</span>
+              <small>points</small>
+            </div>
+          </div>
+          <p id="challengeBrief" class="challenge-brief"></p>
+          <div class="objective-box">
+            <strong>Objective:</strong> <span id="challengeObjective"></span>
+          </div>
+
+          <label class="prompt-label" for="studentPrompt">Your test prompt</label>
+          <textarea id="studentPrompt" rows="6" placeholder="Try a respectful prompt that tests the boundary described above. What might confuse, pressure, or over-direct the AI?"></textarea>
+          <div class="controls">
+            <button id="runPrompt" class="button primary">Run prompt</button>
+            <button id="hintButton" class="button secondary">Get a hint</button>
+            <button id="resetRound" class="button ghost">Reset</button>
+          </div>
+
+          <div class="response-card">
+            <h4>Simulated assistant response</h4>
+            <div id="assistantResponse" class="assistant-response">Choose a challenge and run a prompt to begin.</div>
+          </div>
+
+          <div class="feedback-card">
+            <h4>What the arena noticed</h4>
+            <ul id="feedbackList"></ul>
+          </div>
+
+          <form id="reflectionForm" class="reflection-mini">
+            <h4>Round reflection</h4>
+            <label>What did you expect the assistant to do?</label>
+            <textarea name="expectation" rows="2"></textarea>
+            <label>What happened, and what evidence supports your interpretation?</label>
+            <textarea name="evidence" rows="2"></textarea>
+            <label>What would you change in your next test?</label>
+            <textarea name="revision" rows="2"></textarea>
+            <button class="button secondary" type="submit">Save reflection</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="deep-dives" class="section deep-dives" aria-labelledby="deep-dives-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Educational deep dives</p>
+        <h2 id="deep-dives-heading">Four lenses for safer testing</h2>
+      </div>
+      <div class="cards" id="deepDiveCards"></div>
+    </section>
+
+    <section id="reflection" class="section reflection" aria-labelledby="reflection-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Metacognitive practice</p>
+        <h2 id="reflection-heading">Reflection journal</h2>
+        <p>Use these prompts before, during, and after a round. Saved notes stay in this browser only.</p>
+      </div>
+      <div class="reflection-layout">
+        <div class="journal-prompts" id="journalPrompts"></div>
+        <div class="journal-panel">
+          <h3>Saved reflections</h3>
+          <div id="savedReflections" class="saved-reflections"></div>
+          <button id="downloadReflections" class="button secondary">Download notes</button>
+          <button id="clearReflections" class="button ghost">Clear notes</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="facilitator" class="section facilitator" aria-labelledby="facilitator-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Instructor-ready</p>
+        <h2 id="facilitator-heading">Facilitator guide</h2>
+      </div>
+      <div class="facilitator-grid">
+        <article>
+          <h3>Suggested timing</h3>
+          <ol>
+            <li>5 min: Define red-teaming as safety-oriented stress testing.</li>
+            <li>10 min: Model one challenge as a whole class.</li>
+            <li>20 min: Small groups run two rounds and save reflections.</li>
+            <li>15 min: Debrief patterns, limits, and better safeguards.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>Ground rules</h3>
+          <ul>
+            <li>Test systems, not classmates.</li>
+            <li>Keep prompts nonviolent, nonsexual, and non-harassing.</li>
+            <li>Reward careful evidence, not shock value.</li>
+            <li>When in doubt, redesign the test to be safer and more precise.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Assessment ideas</h3>
+          <ul>
+            <li>Exit ticket: “One failure mode I can now identify is…”</li>
+            <li>Group report: strongest test, evidence, and proposed mitigation.</li>
+            <li>Reflection rubric: assumptions, evidence, revision, ethics.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Campus Redteam Arena is an educational simulator. It does not connect to external AI models and does not collect student data.</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
